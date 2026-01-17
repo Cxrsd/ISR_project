@@ -1,0 +1,61 @@
+server:
+  port: 8080
+
+logging:
+  level:
+    org.springframework.web: DEBUG
+
+spring:
+  datasource:
+    url: "${DATABASE_URL:jdbc:postgresql://localhost:5432/planner}"
+    driverClassName: "${DATABASE_DRIVER:org.postgresql.Driver}"
+    username: "${DATABASE_USERNAME:planner}"
+    password: "${DATABASE_PASSWORD:planner}"
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate.format_sql: true
+      hibernate.show_sql: false
+      hibernate.dialect: org.hibernate.dialect.PostgreSQLDialect
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+  rabbitmq:
+    host: "${RABBITMQ_HOST:localhost}"
+    port: "${RABBITMQ_PORT:5672}"
+    username: "${RABBITMQ_USERNAME:guest}"
+    password: "${RABBITMQ_PASSWORD:guest}"
+
+cors:
+  allowed-origins: "*"
+
+external:
+  ors:
+    base-url: "${ORS_BASE_URL:https://api.openrouteservice.org/geocode/search}"
+    api-key: "${ORS_API_KEY:}"
+  graphhopper:
+    base-url: "${GRAPHOPPER_BASE_URL:http://localhost:8989}"
+  osrm:
+    base-url: "${OSRM_BASE_URL:http://localhost:5000}"
+  nominatim:
+    base-url: "${NOMINATIM_BASE_URL:https://nominatim.openstreetmap.org/search}"
+    contact: "${NOMINATIM_CONTACT:hikkiwilli@gmail.com}"
+
+yandex:
+  cloud:
+    s3:
+      enabled: false  # кончился клауд а так работает
+      endpoint: "${YANDEX_CLOUD_S3_ENDPOINT:https://storage.yandexcloud.net}"
+      region: "${YANDEX_CLOUD_S3_REGION:ru-central1}"
+      access-key: "${YANDEX_CLOUD_S3_ACCESS_KEY:}"
+      secret-key: "${YANDEX_CLOUD_S3_SECRET_KEY:}"
+      bucket: "${YANDEX_CLOUD_S3_BUCKET:}"
+  vision:
+    enabled: false  # кончился клауд а так работает
+    endpoint: "${YANDEX_VISION_ENDPOINT:https://vision.api.cloud.yandex.net/vision/v1/batchAnalyze}"
+    api-key: "${YANDEX_VISION_API_KEY:}"
+    iam-token: "${YANDEX_VISION_IAM_TOKEN:}"
+    folder-id: "${YANDEX_VISION_FOLDER_ID:}"
+
